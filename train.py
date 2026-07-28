@@ -7,7 +7,7 @@ import time
 import os
 from torch.utils.tensorboard import SummaryWriter
 
-def train_model(num_epochs=5, learning_rate=0.001):
+def train_model(num_epochs=8, learning_rate=0.001):
     print("Loading data...")
     train_loader, val_loader, class_names = get_dataloaders()
     print(f"Classes: {class_names}")
