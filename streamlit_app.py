@@ -5,7 +5,7 @@ from PIL import Image
 
 from model import get_model
 
-@st.cache_resource
+@st.cache_resource(show_spinner="Loading new ResNet34 brain...")
 def load_model():
     device = torch.device('cpu')
     with open('classes.txt', 'r') as f:
