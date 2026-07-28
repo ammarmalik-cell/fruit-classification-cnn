@@ -3,12 +3,14 @@ import torch
 from torchvision import models, transforms
 from PIL import Image
 
+from model import get_model
+
 @st.cache_resource
 def load_model():
     device = torch.device('cpu')
-    model = models.resnet18(weights=None)
-    num_ftrs = model.fc.in_features
-    model.fc = torch.nn.Linear(num_ftrs, 5)
+    with open('classes.txt', 'r') as f:
+        num_classes = len([line.strip() for line in f.readlines() if line.strip()])
+    model = get_model(num_classes)
     model.load_state_dict(torch.load('best_model.pth', map_location=device, weights_only=True))
     model.eval()
     return model
